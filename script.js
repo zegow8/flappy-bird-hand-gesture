@@ -340,6 +340,8 @@ function updateGame(timestamp) {
             if (by - r < obs.topHeight || by + r > obs.bottomY) {
                 gameOver = true;
                 gameRunning = false;
+                stopMusic();
+                playSound('gameover.mp3');
                 showGameOver();
                 return;
             }
@@ -351,6 +353,8 @@ function updateGame(timestamp) {
                 if (by - r < gapCenter - obs.gap / 2 || by + r > gapCenter + obs.gap / 2) {
                     gameOver = true;
                     gameRunning = false;
+                    stopMusic();
+                    playSound('gameover.mp3');
                     showGameOver();
                     return;
                 }
@@ -369,6 +373,8 @@ function updateGame(timestamp) {
     if (ballY < BALL_RADIUS || ballY > H - BALL_RADIUS) {
         gameOver = true;
         gameRunning = false;
+        stopMusic();
+        playSound('gameover.mp3');
         showGameOver();
         return;
     }
@@ -442,8 +448,6 @@ function gameLoop(timestamp) {
 
 // -------- GAME OVER --------
 function showGameOver() {
-    stopMusic();
-    playSound('gameover.mp3');
     finalScore.textContent = `Score: ${score}`;
     
     if (score > highScore) {

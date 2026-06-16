@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Flappy Gesture</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <div id="gameWrapper">
+        <div id="gameContainer">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+            <!-- NAME SCREEN -->
+            <div id="nameScreen" class="overlay active">
+                <div class="screen-content">
+                    <h1 class="game-title">🦅 FLAPPY</h1>
+                    <p class="subtitle">Masukin Nama Lu:</p>
+                    <div class="input-wrapper">
+                        <input type="text" id="nameInput" maxlength="15" placeholder="Ketik nama..." autofocus />
+                    </div>
+                    <p id="nameHint" class="hint">Tekan ENTER buat mulai</p>
+                </div>
+            </div>
+
+            <!-- COUNTDOWN -->
+            <div id="countdownScreen" class="overlay">
+                <div class="screen-content countdown-content">
+                    <div id="countdownNumber">3</div>
+                    <p class="countdown-label">SIAP!</p>
+                </div>
+            </div>
+
+            <!-- GAME OVER -->
+            <div id="gameoverScreen" class="overlay">
+                <div class="screen-content">
+                    <h2 class="status-title">💀 GAME OVER</h2>
+                    <p id="finalScore" class="final-score">Score: 0</p>
+                    <p id="finalHighScore" class="final-high">Best: 0</p>
+                    <div class="menu-options">
+                        <button class="menu-btn restart-btn">🔄 Restart</button>
+                        <button class="menu-btn quit-btn">🚪 Keluar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- START HINT -->
+            <div id="startHint" class="start-hint">
+                <p>🖱️ Klik / Tap untuk mulai!</p>
+            </div>
+
+            <!-- HUD -->
+            <div id="hud">
+                <div id="playerNameDisplay">Player</div>
+                <div id="scoreDisplay">⭐ 0</div>
+            </div>
+
+            <!-- MODE INDICATOR -->
+            <div id="modeIndicator">🖱️ MOUSE</div>
+
+            <!-- HP CONTROLS (SWIPE) -->
+            <div id="hpControls">
+                <div class="swipe-hint">⬆️ GESER ATAS</div>
+                <div class="swipe-area" id="swipeArea"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

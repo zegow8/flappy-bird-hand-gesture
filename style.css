@@ -1,0 +1,461 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 16px;
+    overflow: hidden;
+    touch-action: none;
+}
+
+/* ===== GAME WRAPPER ===== */
+#gameWrapper {
+    background: linear-gradient(145deg, #16213e, #0f0f1a);
+    padding: 16px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.05);
+}
+
+#gameContainer {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #1a1a2e;
+    touch-action: none;
+}
+
+canvas {
+    display: block;
+    width: 800px;
+    height: 600px;
+    background: #1a1a2e;
+    touch-action: none;
+    cursor: pointer;
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+    border-radius: 16px;
+    animation: fadeIn 0.3s ease;
+}
+
+.overlay.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.screen-content {
+    text-align: center;
+    padding: 32px 40px;
+    max-width: 480px;
+    width: 90%;
+}
+
+/* ===== NAME SCREEN ===== */
+.game-title {
+    font-size: 48px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.subtitle {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 24px;
+}
+
+.input-wrapper {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+#nameInput {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 20px;
+    font-weight: 500;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    outline: none;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+#nameInput:focus {
+    border-color: #4ecdc4;
+    box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.15);
+}
+
+#nameInput::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.hint {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.4);
+    transition: all 0.3s;
+}
+
+.hint.active {
+    color: #4ecdc4;
+}
+
+/* ===== COUNTDOWN ===== */
+.countdown-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#countdownNumber {
+    font-size: 120px;
+    font-weight: 900;
+    color: #4ecdc4;
+    animation: countPop 0.5s ease;
+    text-shadow: 0 0 60px rgba(78, 205, 196, 0.3);
+}
+
+@keyframes countPop {
+    0% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.countdown-label {
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 6px;
+    margin-top: 4px;
+}
+
+/* ===== GAME OVER ===== */
+.status-title {
+    font-size: 44px;
+    font-weight: 800;
+    color: #ff6b6b;
+    margin-bottom: 8px;
+    text-shadow: 0 0 40px rgba(255, 107, 107, 0.2);
+}
+
+.final-score {
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.final-high {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 24px;
+}
+
+.menu-options {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.menu-btn {
+    padding: 10px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.menu-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.restart-btn {
+    background: #4ecdc4;
+    color: #1a1a2e;
+}
+
+.restart-btn:hover {
+    background: #45b7b0;
+    box-shadow: 0 4px 20px rgba(78, 205, 196, 0.3);
+}
+
+.quit-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===== START HINT ===== */
+.start-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 15;
+    pointer-events: none;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.start-hint.visible {
+    opacity: 1;
+}
+
+.start-hint p {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    animation: pulseHint 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseHint {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+/* ===== HUD ===== */
+#hud {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+#playerNameDisplay {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+#scoreDisplay {
+    font-size: 20px;
+}
+
+/* ===== MODE INDICATOR ===== */
+#modeIndicator {
+    position: absolute;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.15);
+    letter-spacing: 3px;
+    pointer-events: none;
+    text-transform: uppercase;
+}
+
+/* ===== HP CONTROLS ===== */
+#hpControls {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    left: 20px;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.swipe-hint {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 2px;
+    animation: floatSwipe 2s ease-in-out infinite;
+}
+
+@keyframes floatSwipe {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-8px);
+        opacity: 0.7;
+    }
+}
+
+.swipe-area {
+    width: 100%;
+    height: 120px;
+    border-radius: 16px;
+    border: 2px dashed rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    pointer-events: all;
+    touch-action: none;
+    cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 860px) {
+    #gameWrapper {
+        padding: 10px;
+        border-radius: 16px;
+    }
+    canvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 800/600;
+    }
+    #gameContainer {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .game-title {
+        font-size: 36px;
+    }
+    .status-title {
+        font-size: 34px;
+    }
+    .start-hint p {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+    #gameWrapper {
+        padding: 6px;
+        border-radius: 12px;
+    }
+    .game-title {
+        font-size: 28px;
+    }
+    .subtitle {
+        font-size: 15px;
+        margin-bottom: 16px;
+    }
+    #nameInput {
+        font-size: 17px;
+        padding: 12px 16px;
+    }
+    #countdownNumber {
+        font-size: 80px;
+    }
+    .status-title {
+        font-size: 28px;
+    }
+    .final-score {
+        font-size: 22px;
+    }
+    .menu-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+    #hud {
+        font-size: 13px;
+        top: 8px;
+        left: 12px;
+        right: 12px;
+    }
+    #scoreDisplay {
+        font-size: 17px;
+    }
+    #playerNameDisplay {
+        font-size: 12px;
+    }
+    #modeIndicator {
+        top: 44px;
+        font-size: 9px;
+    }
+    #hpControls {
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+    }
+    .swipe-hint {
+        font-size: 11px;
+    }
+    .swipe-area {
+        height: 80px;
+        border-radius: 12px;
+    }
+    .start-hint p {
+        font-size: 18px;
+    }
+}
+
+/* ===== TOUCH DEVICE ===== */
+@media (hover: none) and (pointer: coarse) {
+    #hpControls {
+        display: flex !important;
+    }
+}
+
+/* ===== DESKTOP ===== */
+@media (hover: hover) and (pointer: fine) {
+    #hpControls {
+        display: none !important;
+    }
+}

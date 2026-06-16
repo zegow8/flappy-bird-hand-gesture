@@ -7,38 +7,102 @@
 }
 
 body {
-    background: #1a1a2e;
+    background: #ebc1be;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-    padding: 16px;
-    overflow: hidden;
-    touch-action: none;
+    padding: 20px;
 }
 
 /* ===== GAME WRAPPER ===== */
 #gameWrapper {
-    background: linear-gradient(145deg, #16213e, #0f0f1a);
-    padding: 16px;
-    border-radius: 24px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
-    border: 2px solid rgba(255, 255, 255, 0.05);
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 28px;
+    box-shadow: 
+        0 20px 60px rgba(128, 0, 0, 0.2),
+        0 0 40px rgba(128, 0, 0, 0.08);
+    border: 6px solid #800000;
+    max-width: 900px;
+    width: 100%;
+    position: relative;
 }
 
+/* ===== HEADER / HUD ===== */
+#gameHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px 14px 12px;
+    background: transparent;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hud-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hud-right {
+    display: flex;
+    align-items: center;
+}
+
+.score-box {
+    background: rgba(128, 0, 0, 0.06);
+    border-radius: 14px;
+    padding: 6px 16px;
+    text-align: center;
+    border: 2px solid rgba(128, 0, 0, 0.12);
+    min-width: 70px;
+}
+
+.score-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(128, 0, 0, 0.5);
+    font-weight: 700;
+}
+
+.score-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #800000;
+}
+
+.player-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #800000;
+    background: rgba(128, 0, 0, 0.06);
+    padding: 4px 16px;
+    border-radius: 20px;
+    border: 2px solid rgba(128, 0, 0, 0.12);
+}
+
+/* ===== GAME CONTAINER ===== */
 #gameContainer {
     position: relative;
     border-radius: 16px;
     overflow: hidden;
-    background: #1a1a2e;
-    touch-action: none;
+    background: #800000;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.15);
+    border: 3px solid #800000;
+    aspect-ratio: 800/600;
+    max-width: 100%;
+    margin: 0 auto;
 }
 
 canvas {
     display: block;
-    width: 800px;
-    height: 600px;
+    width: 100%;
+    height: 100%;
     background: #1a1a2e;
     touch-action: none;
     cursor: pointer;
@@ -54,8 +118,8 @@ canvas {
     display: none;
     justify-content: center;
     align-items: center;
-    background: rgba(0, 0, 0, 0.88);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
     z-index: 20;
     border-radius: 16px;
     animation: fadeIn 0.3s ease;
@@ -85,16 +149,15 @@ canvas {
 
 /* ===== NAME SCREEN ===== */
 .game-title {
-    font-size: 48px;
+    font-size: 44px;
     font-weight: 800;
-    color: #fff;
+    color: #800000;
     margin-bottom: 4px;
-    text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
 }
 
 .subtitle {
     font-size: 18px;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(128, 0, 0, 0.6);
     margin-bottom: 24px;
 }
 
@@ -108,32 +171,33 @@ canvas {
     padding: 14px 20px;
     font-size: 20px;
     font-weight: 500;
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 3px solid rgba(128, 0, 0, 0.2);
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    color: #fff;
+    background: rgba(128, 0, 0, 0.04);
+    color: #800000;
     outline: none;
     transition: all 0.3s;
     text-align: center;
 }
 
 #nameInput:focus {
-    border-color: #4ecdc4;
-    box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.15);
+    border-color: #800000;
+    border-width: 3px;
+    box-shadow: 0 0 0 4px rgba(128, 0, 0, 0.08);
 }
 
 #nameInput::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(128, 0, 0, 0.3);
 }
 
 .hint {
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(128, 0, 0, 0.4);
     transition: all 0.3s;
 }
 
 .hint.active {
-    color: #4ecdc4;
+    color: #800000;
 }
 
 /* ===== COUNTDOWN ===== */
@@ -146,9 +210,8 @@ canvas {
 #countdownNumber {
     font-size: 120px;
     font-weight: 900;
-    color: #4ecdc4;
+    color: #800000;
     animation: countPop 0.5s ease;
-    text-shadow: 0 0 60px rgba(78, 205, 196, 0.3);
 }
 
 @keyframes countPop {
@@ -167,7 +230,7 @@ canvas {
 
 .countdown-label {
     font-size: 24px;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(128, 0, 0, 0.4);
     letter-spacing: 6px;
     margin-top: 4px;
 }
@@ -176,24 +239,30 @@ canvas {
 .status-title {
     font-size: 44px;
     font-weight: 800;
-    color: #ff6b6b;
+    color: #800000;
+    margin-bottom: 4px;
+}
+
+.gameover-sub {
+    font-size: 18px;
+    color: rgba(128, 0, 0, 0.5);
     margin-bottom: 8px;
-    text-shadow: 0 0 40px rgba(255, 107, 107, 0.2);
 }
 
 .final-score {
     font-size: 28px;
-    font-weight: 600;
-    color: #fff;
+    font-weight: 700;
+    color: #800000;
     margin-bottom: 2px;
 }
 
 .final-high {
     font-size: 18px;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(128, 0, 0, 0.5);
     margin-bottom: 24px;
 }
 
+/* ===== MENU BUTTONS ===== */
 .menu-options {
     display: flex;
     gap: 12px;
@@ -205,32 +274,33 @@ canvas {
     padding: 10px 28px;
     font-size: 16px;
     font-weight: 600;
-    border: none;
+    border: 2px solid transparent;
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s;
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: rgba(128, 0, 0, 0.06);
+    color: #800000;
 }
 
 .menu-btn:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(128, 0, 0, 0.12);
 }
 
 .restart-btn {
-    background: #4ecdc4;
-    color: #1a1a2e;
+    background: #800000;
+    color: #ffffff;
+    border: 2px solid #800000;
 }
 
 .restart-btn:hover {
-    background: #45b7b0;
-    box-shadow: 0 4px 20px rgba(78, 205, 196, 0.3);
+    background: #a00000;
+    box-shadow: 0 4px 20px rgba(128, 0, 0, 0.25);
 }
 
 .quit-btn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(128, 0, 0, 0.06);
+    border: 2px solid rgba(128, 0, 0, 0.15);
 }
 
 /* ===== START HINT ===== */
@@ -269,36 +339,10 @@ canvas {
     }
 }
 
-/* ===== HUD ===== */
-#hud {
-    position: absolute;
-    top: 12px;
-    left: 16px;
-    right: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 10;
-    pointer-events: none;
-    font-size: 16px;
-    font-weight: 600;
-    color: #fff;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-}
-
-#playerNameDisplay {
-    font-size: 14px;
-    opacity: 0.7;
-}
-
-#scoreDisplay {
-    font-size: 20px;
-}
-
 /* ===== MODE INDICATOR ===== */
 #modeIndicator {
     position: absolute;
-    top: 52px;
+    top: 12px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
@@ -345,7 +389,7 @@ canvas {
 
 .swipe-area {
     width: 100%;
-    height: 120px;
+    height: 100px;
     border-radius: 16px;
     border: 2px dashed rgba(255, 255, 255, 0.05);
     background: rgba(255, 255, 255, 0.02);
@@ -357,92 +401,148 @@ canvas {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 860px) {
     #gameWrapper {
-        padding: 10px;
-        border-radius: 16px;
+        padding: 16px;
+        border-radius: 20px;
+        border-width: 5px;
     }
-    canvas {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 800/600;
+    
+    #gameHeader {
+        padding: 6px 8px 12px 8px;
+        gap: 6px;
     }
-    #gameContainer {
-        width: 100%;
-        max-width: 800px;
-        margin: 0 auto;
+    
+    .score-box {
+        padding: 4px 12px;
+        min-width: 60px;
+        border-width: 1.5px;
     }
-    .game-title {
-        font-size: 36px;
+    
+    .score-value {
+        font-size: 16px;
     }
-    .status-title {
-        font-size: 34px;
+    
+    .score-label {
+        font-size: 8px;
     }
-    .start-hint p {
-        font-size: 22px;
+    
+    .player-name {
+        font-size: 14px;
+        padding: 3px 12px;
+    }
+    
+    #hpControls {
+        display: flex !important;
     }
 }
 
 @media (max-width: 480px) {
-    body {
-        padding: 8px;
-    }
     #gameWrapper {
-        padding: 6px;
-        border-radius: 12px;
+        padding: 12px;
+        border-radius: 16px;
+        border-width: 4px;
     }
-    .game-title {
-        font-size: 28px;
+    
+    #gameContainer {
+        border-width: 2px;
     }
-    .subtitle {
-        font-size: 15px;
-        margin-bottom: 16px;
+    
+    #gameHeader {
+        padding: 4px 4px 10px 4px;
+        gap: 4px;
+        flex-direction: column;
+        align-items: stretch;
     }
-    #nameInput {
-        font-size: 17px;
-        padding: 12px 16px;
+    
+    .hud-left {
+        justify-content: center;
+        gap: 6px;
+        flex-wrap: wrap;
     }
-    #countdownNumber {
-        font-size: 80px;
+    
+    .hud-right {
+        justify-content: center;
     }
-    .status-title {
-        font-size: 28px;
+    
+    .score-box {
+        padding: 3px 10px;
+        min-width: 50px;
+        border-width: 1.5px;
+        border-radius: 10px;
     }
-    .final-score {
-        font-size: 22px;
-    }
-    .menu-btn {
-        padding: 8px 20px;
+    
+    .score-value {
         font-size: 14px;
     }
-    #hud {
-        font-size: 13px;
-        top: 8px;
-        left: 12px;
-        right: 12px;
+    
+    .score-label {
+        font-size: 7px;
+        letter-spacing: 0.5px;
     }
-    #scoreDisplay {
-        font-size: 17px;
-    }
-    #playerNameDisplay {
+    
+    .player-name {
         font-size: 12px;
+        padding: 2px 12px;
+        border-width: 1.5px;
     }
-    #modeIndicator {
-        top: 44px;
-        font-size: 9px;
-    }
+    
     #hpControls {
         bottom: 12px;
         right: 12px;
         left: 12px;
     }
+    
     .swipe-hint {
         font-size: 11px;
     }
+    
     .swipe-area {
-        height: 80px;
+        height: 70px;
         border-radius: 12px;
     }
+    
     .start-hint p {
         font-size: 18px;
+    }
+    
+    .game-title {
+        font-size: 32px;
+    }
+    
+    .subtitle {
+        font-size: 15px;
+        margin-bottom: 16px;
+    }
+    
+    #nameInput {
+        font-size: 17px;
+        padding: 12px 16px;
+        border-width: 2.5px;
+    }
+    
+    #countdownNumber {
+        font-size: 80px;
+    }
+    
+    .status-title {
+        font-size: 32px;
+    }
+    
+    .final-score {
+        font-size: 22px;
+    }
+    
+    .final-high {
+        font-size: 15px;
+    }
+    
+    .menu-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+        border-width: 1.5px;
+    }
+    
+    .screen-content {
+        padding: 24px 20px;
     }
 }
 

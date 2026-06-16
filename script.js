@@ -1,5 +1,5 @@
 // ============================================================
-//  FLAPPY — Mouse + Swipe Version (No Camera)
+//  FLAPPY — Mouse + Swipe Version (Redesign)
 // ============================================================
 
 // -------- CONSTANTS --------
@@ -28,6 +28,7 @@ const finalScore = document.getElementById('finalScore');
 const finalHighScore = document.getElementById('finalHighScore');
 
 const scoreDisplay = document.getElementById('scoreDisplay');
+const highScoreDisplay = document.getElementById('highScoreDisplay');
 const playerNameDisplay = document.getElementById('playerNameDisplay');
 const modeIndicator = document.getElementById('modeIndicator');
 const startHint = document.getElementById('startHint');
@@ -386,7 +387,6 @@ function updateGame(timestamp) {
 function jump() {
     if (!gameRunning || gameOver) return;
     if (!gameStarted) {
-        // First jump = start game!
         gameStarted = true;
         startHint.classList.remove('visible');
         playSound('mangea.mp3', true);
@@ -396,7 +396,8 @@ function jump() {
 
 // -------- UI UPDATE --------
 function updateUI() {
-    scoreDisplay.textContent = `⭐ ${score}`;
+    scoreDisplay.textContent = score;
+    highScoreDisplay.textContent = highScore;
     playerNameDisplay.textContent = playerName || 'Player';
 }
 
@@ -415,7 +416,6 @@ function startCountdown() {
             clearInterval(interval);
             hideAllOverlays();
             resetGame();
-            // Show start hint
             startHint.classList.add('visible');
             if (animationId) {
                 cancelAnimationFrame(animationId);
@@ -449,11 +449,6 @@ function gameLoop(timestamp) {
 // -------- GAME OVER --------
 function showGameOver() {
     finalScore.textContent = `Score: ${score}`;
-    
-    if (score > highScore) {
-        highScore = score;
-        localStorage.setItem('flappyHighScore', highScore);
-    }
     finalHighScore.textContent = `Best: ${highScore}`;
     gameoverScreen.classList.add('active');
     if (animationId) {
@@ -528,7 +523,7 @@ let swipeStartY = 0;
 swipeArea.addEventListener('touchstart', (e) => {
     e.preventDefault();
     swipeStartY = e.touches[0].clientY;
-    jump(); // Tap langsung jump juga
+    jump();
 });
 
 swipeArea.addEventListener('touchmove', (e) => {
@@ -564,7 +559,7 @@ window.addEventListener('load', () => {
     nameInput.focus();
     drawGame();
     updateUI();
-    // Preload audio
+    highScoreDisplay.textContent = highScore;
     playSound('mangea.mp3', true);
     setTimeout(stopMusic, 100);
 });

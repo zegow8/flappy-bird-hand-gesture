@@ -9,51 +9,30 @@
 </head>
 <body>
     <div id="gameWrapper">
+        <!-- HEADER / HUD DI LUAR CANVAS -->
+        <div id="gameHeader">
+            <div class="hud-left">
+                <div class="score-box">
+                    <div class="score-label">SCORE</div>
+                    <div id="scoreDisplay" class="score-value">0</div>
+                </div>
+                <div class="score-box">
+                    <div class="score-label">BEST</div>
+                    <div id="highScoreDisplay" class="score-value">0</div>
+                </div>
+            </div>
+            <div class="hud-right">
+                <div id="playerNameDisplay" class="player-name">Player</div>
+            </div>
+        </div>
+
+        <!-- GAME CONTAINER (Canvas) -->
         <div id="gameContainer">
             <canvas id="gameCanvas" width="800" height="600"></canvas>
-
-            <!-- NAME SCREEN -->
-            <div id="nameScreen" class="overlay active">
-                <div class="screen-content">
-                    <h1 class="game-title">🦅 FLAPPY</h1>
-                    <p class="subtitle">Masukin Nama Lu:</p>
-                    <div class="input-wrapper">
-                        <input type="text" id="nameInput" maxlength="15" placeholder="Ketik nama..." autofocus />
-                    </div>
-                    <p id="nameHint" class="hint">Tekan ENTER buat mulai</p>
-                </div>
-            </div>
-
-            <!-- COUNTDOWN -->
-            <div id="countdownScreen" class="overlay">
-                <div class="screen-content countdown-content">
-                    <div id="countdownNumber">3</div>
-                    <p class="countdown-label">SIAP!</p>
-                </div>
-            </div>
-
-            <!-- GAME OVER -->
-            <div id="gameoverScreen" class="overlay">
-                <div class="screen-content">
-                    <h2 class="status-title">💀 GAME OVER</h2>
-                    <p id="finalScore" class="final-score">Score: 0</p>
-                    <p id="finalHighScore" class="final-high">Best: 0</p>
-                    <div class="menu-options">
-                        <button class="menu-btn restart-btn">🔄 Restart</button>
-                        <button class="menu-btn quit-btn">🚪 Keluar</button>
-                    </div>
-                </div>
-            </div>
 
             <!-- START HINT -->
             <div id="startHint" class="start-hint">
                 <p>🖱️ Klik / Tap untuk mulai!</p>
-            </div>
-
-            <!-- HUD -->
-            <div id="hud">
-                <div id="playerNameDisplay">Player</div>
-                <div id="scoreDisplay">⭐ 0</div>
             </div>
 
             <!-- MODE INDICATOR -->
@@ -63,6 +42,40 @@
             <div id="hpControls">
                 <div class="swipe-hint">⬆️ GESER ATAS</div>
                 <div class="swipe-area" id="swipeArea"></div>
+            </div>
+        </div>
+
+        <!-- NAME SCREEN -->
+        <div id="nameScreen" class="overlay active">
+            <div class="screen-content">
+                <h1 class="game-title">🦅 FLAPPY BIRD</h1>
+                <p class="subtitle">masukin nama yaa :</p>
+                <div class="input-wrapper">
+                    <input type="text" id="nameInput" maxlength="15" placeholder="Ketik nama..." autofocus />
+                </div>
+                <p id="nameHint" class="hint">Tekan ENTER buat mulai</p>
+            </div>
+        </div>
+
+        <!-- COUNTDOWN -->
+        <div id="countdownScreen" class="overlay">
+            <div class="screen-content countdown-content">
+                <div id="countdownNumber">3</div>
+                <p class="countdown-label">SIAP!</p>
+            </div>
+        </div>
+
+        <!-- GAME OVER -->
+        <div id="gameoverScreen" class="overlay">
+            <div class="screen-content">
+                <h2 class="status-title">💀 GAME OVER</h2>
+                <p class="gameover-sub">Coba lagi!</p>
+                <p id="finalScore" class="final-score">Score: 0</p>
+                <p id="finalHighScore" class="final-high">Best: 0</p>
+                <div class="menu-options">
+                    <button class="menu-btn restart-btn">🔄 Restart</button>
+                    <button class="menu-btn quit-btn">🚪 Keluar</button>
+                </div>
             </div>
         </div>
     </div>
